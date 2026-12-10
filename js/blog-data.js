@@ -42,6 +42,20 @@ const BLOG_POSTS = [
     tags: ["教程", "思考"],
     url: "blog/post.html?post=一个简单的.net程序逆向.md"
   },
+  {
+    title: "跨主体智能体协作审计与溯源——学习笔记（1）：MATE",
+    date: "2026-12-10",
+    excerpt: "学习 MATE 的轨迹级安全审计方法，梳理数据构建、模型训练与评测设计。",
+    tags: ["安全", "论文笔记"],
+    url: "blog/post.html?post=跨主体智能体协作审计与溯源——学习笔记（1）.md"
+  },
+  {
+    title: "跨主体智能体协作审计与溯源——学习笔记（2）：ALchemist",
+    date: "2026-12-10",
+    excerpt: "学习 ALchemist 如何融合应用日志与系统审计日志，并通过 Datalog 构建攻击溯源图。",
+    tags: ["安全", "论文笔记"],
+    url: "blog/post.html?post=跨主体智能体协作审计与溯源——学习笔记（2）.md"
+  },
   // 以后每写一篇文章，在下面追加一条即可：
   // {
   //   title: "文章标题",

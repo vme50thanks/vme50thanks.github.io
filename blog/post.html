@@ -154,8 +154,9 @@
       return;
     }
 
-    // Look for metadata in parent's BLOG_POSTS (injected via blog-data.js)
-    const meta = (window.BLOG_POSTS || []).find(p => p.url.includes(postFile));
+    // Find the article metadata defined by blog-data.js.
+    const meta = (typeof BLOG_POSTS !== 'undefined' ? BLOG_POSTS : [])
+      .find(p => p.url.includes(postFile));
 
     fetch('../blog/' + postFile)
       .then(r => { if (!r.ok) throw new Error('Not found'); return r.text(); })
@@ -181,6 +182,17 @@
           ${metaHTML}
           <div class="content">${marked.parse(md)}</div>
         `;
+
+        if (/\$\$[\s\S]*?\$\$|\$[^$\n]+\$/.test(md)) {
+          window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+            startup: { typeset: false }
+          };
+          const mathScript = document.createElement('script');
+          mathScript.src = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js';
+          mathScript.onload = () => window.MathJax.typesetPromise([container]);
+          document.head.appendChild(mathScript);
+        }
       })
       .catch(() => {
         container.innerHTML = '<div class="guestbook-empty"><span class="empty-icon">📭</span>文章未找到</div>';
