@@ -321,13 +321,86 @@ section { padding: 80px 0; }
 }
 
 /* ===== Blog ===== */
+.blog-intro-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+  color: var(--brown);
+  text-decoration: none;
+  background: var(--white);
+  border: 1px solid rgba(0,0,0,0.04);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.blog-intro-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+.blog-intro-label {
+  flex: 0 0 auto;
+  padding: 5px 12px;
+  border-radius: 20px;
+  color: #c98b6a;
+  background: var(--coral-pale);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.blog-intro-copy { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 3px; }
+.blog-intro-copy strong { font-size: 0.98rem; overflow-wrap: anywhere; }
+.blog-intro-copy small { color: var(--brown-light); font-size: 0.83rem; line-height: 1.6; }
+.blog-intro-arrow { color: var(--coral); font-size: 1.35rem; }
+
+.blog-jump-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 50px;
+}
+.blog-jump-links a {
+  padding: 9px 16px;
+  border: 1px solid rgba(184, 160, 136, 0.28);
+  border-radius: 24px;
+  color: var(--brown);
+  background: var(--white);
+  text-decoration: none;
+  font-size: 0.86rem;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.blog-jump-links a:hover { border-color: var(--coral); color: var(--coral); }
+.blog-jump-links span { margin-left: 5px; color: var(--brown-lighter); font-size: 0.78rem; }
+
+#blog .blog-category { padding: 0; scroll-margin-top: 88px; }
+.blog-category + .blog-category { margin-top: 64px; }
+.blog-category-heading {
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(184, 160, 136, 0.22);
+}
+.blog-category-kicker {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--coral);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.blog-category-heading h3 { color: var(--brown); font-size: 1.3rem; }
+.blog-category-heading p { margin-top: 4px; color: var(--brown-lighter); font-size: 0.85rem; }
+.blog-empty { color: var(--brown-lighter); font-size: 0.9rem; }
+
 .blog-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
   gap: 20px;
 }
+#paper-learning .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .blog-card {
+  min-width: 0;
   background: var(--white);
   border-radius: var(--radius);
   padding: 26px 28px;
@@ -353,6 +426,7 @@ section { padding: 80px 0; }
 }
 .blog-card .blog-date::before { content: '📅'; font-size: 0.85rem; }
 .blog-card h4 {
+  overflow-wrap: anywhere;
   font-size: 1.05rem;
   font-weight: 650;
   color: var(--brown);
@@ -382,6 +456,13 @@ section { padding: 80px 0; }
 .blog-tag.devops   { background: #fef3d5;      color: #b8935a; }
 .blog-tag.tutorial { background: #e8f0fe;      color: #6b8ab5; }
 .blog-tag.thinking { background: var(--coral-pale); color: #c98b6a; }
+.blog-tag.security { background: var(--sage-pale); color: #6b8f6e; }
+.blog-tag.paper { background: #f0e9f7; color: #8a72a4; }
+
+.blog-intro-card:focus-visible, .blog-jump-links a:focus-visible, .blog-card:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 3px;
+}
 
 /* ===== Contact ===== */
 .contact-grid {
@@ -567,6 +648,8 @@ section { padding: 80px 0; }
   .hero h1 { font-size: 2rem; }
   .about-grid { grid-template-columns: 1fr; }
   .blog-grid { grid-template-columns: 1fr; }
+  #paper-learning .blog-grid { grid-template-columns: 1fr; }
+  .blog-category + .blog-category { margin-top: 52px; }
   .contact-grid { grid-template-columns: repeat(2, 1fr); }
   .form-row { flex-direction: column; }
 }
@@ -575,5 +658,7 @@ section { padding: 80px 0; }
   .hero h1 { font-size: 1.7rem; }
   .section-title h2 { font-size: 1.4rem; }
   .card { padding: 20px; }
+  .blog-intro-card { align-items: flex-start; gap: 12px; padding: 18px; }
+  .blog-intro-copy small { display: none; }
   section { padding: 56px 0; }
 }

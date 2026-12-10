@@ -84,10 +84,34 @@
 <section id="blog">
   <div class="container">
     <div class="section-title">
-      <h2>技术博客</h2>
+      <h2>博客</h2>
       <span class="sub">记录学习与思考的碎片</span>
     </div>
-    <div class="blog-grid" id="blog-grid"></div>
+    <div id="blog-intro"></div>
+    <nav class="blog-jump-links" aria-label="博客分类">
+      <a href="#technical-learning">技术学习 <span id="technical-count"></span></a>
+      <a href="#paper-learning">论文学习 <span id="paper-count"></span></a>
+    </nav>
+    <section class="blog-category" id="technical-learning" aria-labelledby="technical-heading">
+      <div class="blog-category-heading">
+        <div>
+          <span class="blog-category-kicker">LEARNING NOTES</span>
+          <h3 id="technical-heading">技术学习</h3>
+          <p>课程学习、工具实践与技术记录</p>
+        </div>
+      </div>
+      <div class="blog-grid" id="technical-grid"></div>
+    </section>
+    <section class="blog-category" id="paper-learning" aria-labelledby="paper-heading">
+      <div class="blog-category-heading">
+        <div>
+          <span class="blog-category-kicker">PAPER NOTES</span>
+          <h3 id="paper-heading">论文学习</h3>
+          <p>论文阅读、方法梳理与研究思考</p>
+        </div>
+      </div>
+      <div class="blog-grid" id="paper-grid"></div>
+    </section>
   </div>
 </section>
 
@@ -148,16 +172,12 @@
 <script>
   /* ===== 动态渲染博客卡片 ===== */
   (function() {
-    const grid = document.getElementById('blog-grid');
-    if (!BLOG_POSTS.length) {
-      grid.innerHTML = '<div class="guestbook-empty"><span class="empty-icon">📝</span>还没有文章，敬请期待~</div>';
-      return;
-    }
     const tagClassMap = {
       '前端': 'frontend', '后端': 'backend', 'DevOps': 'devops',
       '教程': 'tutorial', '思考': 'thinking',
+      '安全': 'security', '论文笔记': 'paper',
     };
-    grid.innerHTML = BLOG_POSTS.map(post => `
+    const renderCard = post => `
       <a href="${post.url}" class="blog-card">
         <span class="blog-date">${post.date}</span>
         <h4>${post.title}</h4>
@@ -166,7 +186,27 @@
           ${post.tags.map(t => `<span class="blog-tag ${tagClassMap[t] || ''}">${t}</span>`).join('')}
         </div>
       </a>
-    `).join('');
+    `;
+
+    const intro = BLOG_POSTS.find(post => post.category === 'intro');
+    if (intro) {
+      document.getElementById('blog-intro').innerHTML = `
+        <a href="${intro.url}" class="blog-intro-card">
+          <span class="blog-intro-label">开篇</span>
+          <span class="blog-intro-copy"><strong>${intro.title}</strong><small>${intro.excerpt}</small></span>
+          <span class="blog-intro-arrow" aria-hidden="true">↗</span>
+        </a>
+      `;
+    }
+
+    for (const category of ['technical', 'paper']) {
+      const posts = BLOG_POSTS.filter(post => post.category === category)
+        .sort((a, b) => b.date.localeCompare(a.date));
+      document.getElementById(`${category}-count`).textContent = `${posts.length} 篇`;
+      document.getElementById(`${category}-grid`).innerHTML = posts.length
+        ? posts.map(renderCard).join('')
+        : '<p class="blog-empty">文章准备中，敬请期待。</p>';
+    }
   })();
 </script>
 </body>
