@@ -64,6 +64,14 @@ const BLOG_POSTS = [
     tags: ["安全", "论文笔记"],
     url: "blog/post.html?post=跨主体智能体协作审计与溯源——学习笔记（2）.md"
   },
+  {
+    title: "跨主体智能体协作审计与溯源——学习笔记（3）：DRIFT",
+    date: "2026-12-15",
+    category: "paper",
+    excerpt: "学习 DRIFT 的动态规则隔离框架，梳理安全规划器、动态验证器与注入隔离器。",
+    tags: ["安全", "论文笔记"],
+    url: "blog/post.html?post=跨主体智能体协作审计与溯源——学习笔记（3）.md"
+  },
   // 以后每写一篇文章，在下面追加一条即可：
   // {
   //   title: "文章标题",
