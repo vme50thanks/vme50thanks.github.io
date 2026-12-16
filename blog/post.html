@@ -146,22 +146,32 @@
 <script>
   (function() {
     const params = new URLSearchParams(window.location.search);
-    const postFile = params.get('post');
+    const postId = params.get('post');
     const container = document.getElementById('post-content');
 
-    if (!postFile) {
+    if (!postId) {
       container.innerHTML = '<div class="guestbook-empty"><span class="empty-icon">📭</span>未指定文章</div>';
       return;
     }
 
-    // Find the article metadata defined by blog-data.js.
+    // Short English slugs are canonical; old filename links remain valid.
     const meta = (typeof BLOG_POSTS !== 'undefined' ? BLOG_POSTS : [])
-      .find(p => p.url.includes(postFile));
+      .find(p => p.slug === postId || p.file === postId);
+    if (!meta) {
+      container.innerHTML = '<div class="guestbook-empty"><span class="empty-icon">📭</span>文章未找到</div>';
+      return;
+    }
 
-    fetch('../blog/' + postFile)
+    if (postId !== meta.slug) {
+      const canonicalUrl = new URL(window.location.href);
+      canonicalUrl.searchParams.set('post', meta.slug);
+      window.history.replaceState(null, '', canonicalUrl);
+    }
+
+    fetch('../blog/' + encodeURIComponent(meta.file))
       .then(r => { if (!r.ok) throw new Error('Not found'); return r.text(); })
       .then(md => {
-        document.title = (meta ? meta.title + ' — ' : '') + '海棠的博客';
+        document.title = meta.title + ' — 海棠的博客';
 
         const tagClassMap = {
           '前端': 'frontend', '后端': 'backend', 'DevOps': 'devops',
@@ -169,17 +179,14 @@
           '安全': 'security', '论文笔记': 'paper',
         };
 
-        let metaHTML = '';
-        if (meta) {
-          metaHTML = `
-            <div class="meta">
-              <span>📅 ${meta.date}</span>
-              ${meta.tags.map(t => `<span class="blog-tag ${tagClassMap[t] || ''}">${t}</span>`).join('')}
-            </div>`;
-        }
+        const metaHTML = `
+          <div class="meta">
+            <span>📅 ${meta.date}</span>
+            ${meta.tags.map(t => `<span class="blog-tag ${tagClassMap[t] || ''}">${t}</span>`).join('')}
+          </div>`;
 
         container.innerHTML = `
-          <h1>${meta ? meta.title : postFile.replace('.md', '')}</h1>
+          <h1>${meta.title}</h1>
           ${metaHTML}
           <div class="content">${marked.parse(md)}</div>
         `;

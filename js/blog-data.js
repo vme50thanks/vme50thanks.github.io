@@ -6,7 +6,8 @@ const BLOG_POSTS = [
     category: "intro",
     excerpt: "研究生阶段的学习记录由此开始，关于为什么要写博客以及会写些什么。",
     tags: ["思考"],
-    url: "blog/post.html?post=第一篇博客.md"
+    slug: "first-post",
+    file: "第一篇博客.md"
   },
   {
     title: "李宏毅机器学习课程总结（一、二）",
@@ -14,7 +15,8 @@ const BLOG_POSTS = [
     category: "technical",
     excerpt: "结合 LeeDL Tutorial 学习，梳理机器学习基础概念与实践方法论。",
     tags: ["教程", "思考"],
-    url: "blog/post.html?post=机器学习一.md"
+    slug: "ml-course-1-2",
+    file: "机器学习一.md"
   },
   {
     title: "李宏毅机器学习课程总结（三、四）",
@@ -22,7 +24,8 @@ const BLOG_POSTS = [
     category: "technical",
     excerpt: "深度学习基础与卷积神经网络，从局部极小值、鞍点、批量归一化到 CNN 核心思想。",
     tags: ["教程", "思考"],
-    url: "blog/post.html?post=机器学习二.md"
+    slug: "ml-course-3-4",
+    file: "机器学习二.md"
   },
   {
     title: "李宏毅机器学习课程总结（五、六）",
@@ -30,7 +33,8 @@ const BLOG_POSTS = [
     category: "technical",
     excerpt: "循环神经网络 RNN 与序列数据处理，包含独热编码与词嵌入的入门理解。",
     tags: ["教程", "思考"],
-    url: "blog/post.html?post=机器学习三.md"
+    slug: "ml-course-5-6",
+    file: "机器学习三.md"
   },
   {
     title: "李宏毅机器学习课程总结（七、八）",
@@ -38,7 +42,8 @@ const BLOG_POSTS = [
     category: "technical",
     excerpt: "Transformer 架构与自注意力机制，序列到序列模型的核心思路。",
     tags: ["教程", "思考"],
-    url: "blog/post.html?post=机器学习四.md"
+    slug: "ml-course-7-8",
+    file: "机器学习四.md"
   },
   {
     title: ".NET程序逆向与dnSpy初试",
@@ -46,7 +51,8 @@ const BLOG_POSTS = [
     category: "technical",
     excerpt: "从逆向 ELF/PE 到 .NET 文件，使用 dnSpy 分析 .NET 程序的实战记录。",
     tags: ["教程", "思考"],
-    url: "blog/post.html?post=一个简单的.net程序逆向.md"
+    slug: "dotnet-reversing",
+    file: "一个简单的.net程序逆向.md"
   },
   {
     title: "跨主体智能体协作审计与溯源——学习笔记（1）：MATE",
@@ -54,7 +60,8 @@ const BLOG_POSTS = [
     category: "paper",
     excerpt: "学习 MATE 的轨迹级安全审计方法，梳理数据构建、模型训练与评测设计。",
     tags: ["安全", "论文笔记"],
-    url: "blog/post.html?post=跨主体智能体协作审计与溯源——学习笔记（1）.md"
+    slug: "mate",
+    file: "跨主体智能体协作审计与溯源——学习笔记（1）.md"
   },
   {
     title: "跨主体智能体协作审计与溯源——学习笔记（2）：ALchemist",
@@ -62,7 +69,8 @@ const BLOG_POSTS = [
     category: "paper",
     excerpt: "学习 ALchemist 如何融合应用日志与系统审计日志，并通过 Datalog 构建攻击溯源图。",
     tags: ["安全", "论文笔记"],
-    url: "blog/post.html?post=跨主体智能体协作审计与溯源——学习笔记（2）.md"
+    slug: "alchemist",
+    file: "跨主体智能体协作审计与溯源——学习笔记（2）.md"
   },
   {
     title: "跨主体智能体协作审计与溯源——学习笔记（3）：DRIFT",
@@ -70,7 +78,8 @@ const BLOG_POSTS = [
     category: "paper",
     excerpt: "学习 DRIFT 的动态规则隔离框架，梳理安全规划器、动态验证器与注入隔离器。",
     tags: ["安全", "论文笔记"],
-    url: "blog/post.html?post=跨主体智能体协作审计与溯源——学习笔记（3）.md"
+    slug: "drift",
+    file: "跨主体智能体协作审计与溯源——学习笔记（3）.md"
   },
   // 以后每写一篇文章，在下面追加一条即可：
   // {
@@ -79,6 +88,7 @@ const BLOG_POSTS = [
   //   category: "technical", // 可选：intro、technical 或 paper
   //   excerpt: "一句话摘要，会显示在首页卡片上。",
   //   tags: ["标签1", "标签2"],
-  //   url: "blog/post.html?post=文章文件名.md"
+  //   slug: "short-english-name", // 分享链接使用的英文标识
+  //   file: "文章文件名.md"
   // },
 ];

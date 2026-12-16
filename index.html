@@ -178,7 +178,7 @@
       '安全': 'security', '论文笔记': 'paper',
     };
     const renderCard = post => `
-      <a href="${post.url}" class="blog-card">
+      <a href="blog/post.html?post=${post.slug}" class="blog-card">
         <span class="blog-date">${post.date}</span>
         <h4>${post.title}</h4>
         <p>${post.excerpt}</p>
@@ -191,7 +191,7 @@
     const intro = BLOG_POSTS.find(post => post.category === 'intro');
     if (intro) {
       document.getElementById('blog-intro').innerHTML = `
-        <a href="${intro.url}" class="blog-intro-card">
+        <a href="blog/post.html?post=${intro.slug}" class="blog-intro-card">
           <span class="blog-intro-label">开篇</span>
           <span class="blog-intro-copy"><strong>${intro.title}</strong><small>${intro.excerpt}</small></span>
           <span class="blog-intro-arrow" aria-hidden="true">↗</span>
