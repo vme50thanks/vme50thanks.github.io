@@ -90,6 +90,78 @@ const BLOG_POSTS = [
     slug: "sc-a2a",
     file: "跨主体智能体协作审计与溯源——学习笔记（4）.md"
   },
+  {
+    title: "跨主体智能体协作审计与溯源——学习笔记（5）：ProvenanceGuard",
+    date: "2026-12-19",
+    category: "paper",
+    excerpt: "学习 ProvenanceGuard 如何追踪智能体工具调用参数的来源，识别与用户目标偏离的行为。",
+    tags: ["安全", "论文笔记"],
+    slug: "provenanceguard",
+    file: "跨主体智能体协作审计与溯源——学习笔记（5）.md"
+  },
+  {
+    title: "跨主体智能体协作审计与溯源——学习笔记（6）：PeerReview",
+    date: "2026-12-19",
+    category: "paper",
+    excerpt: "学习 PeerReview 如何用执行日志与见证节点为分布式系统建立可追责的审计证据。",
+    tags: ["安全", "论文笔记"],
+    slug: "peerreview",
+    file: "跨主体智能体协作审计与溯源——学习笔记（6）.md"
+  },
+  {
+    title: "跨主体智能体协作审计与溯源——学习笔记（7）：GlassDB",
+    date: "2026-12-19",
+    category: "paper",
+    excerpt: "学习 GlassDB 的可验证账本数据库，理解历史版本、透明性与提交后验证。",
+    tags: ["安全", "论文笔记"],
+    slug: "glassdb",
+    file: "跨主体智能体协作审计与溯源——学习笔记（7）.md"
+  },
+  {
+    title: "跨主体智能体协作审计与溯源——学习笔记（8）：ORTHRUS",
+    date: "2026-12-19",
+    category: "paper",
+    excerpt: "学习 ORTHRUS 如何定位异常节点并重建攻击路径，提高溯源入侵检测的归因质量。",
+    tags: ["安全", "论文笔记"],
+    slug: "orthrus",
+    file: "跨主体智能体协作审计与溯源——学习笔记（8）.md"
+  },
+  {
+    title: "跨主体智能体协作审计与溯源——学习笔记（9）：LPM",
+    date: "2026-12-19",
+    category: "paper",
+    excerpt: "学习 LPM 如何在 Linux 内核采集可信系统溯源事件，并用溯源图追踪数据传播。",
+    tags: ["安全", "论文笔记"],
+    slug: "lpm",
+    file: "跨主体智能体协作审计与溯源——学习笔记（9）.md"
+  },
+  {
+    title: "跨主体智能体协作审计与溯源——学习笔记（10）：CamQuery",
+    date: "2026-12-20",
+    category: "paper",
+    excerpt: "学习 CamQuery 如何在运行时分析全系统溯源，将历史路径查询转化为实时标签传播。",
+    tags: ["安全", "论文笔记"],
+    slug: "camquery",
+    file: "跨主体智能体协作审计与溯源——学习笔记（10）.md"
+  },
+  {
+    title: "跨主体智能体协作审计与溯源——学习笔记（11）：KAIROS",
+    date: "2026-12-19",
+    category: "paper",
+    excerpt: "学习 KAIROS 如何结合全系统溯源图检测入侵，并串联跨时间窗口的异常行为。",
+    tags: ["安全", "论文笔记"],
+    slug: "kairos",
+    file: "跨主体智能体协作审计与溯源——学习笔记（11）.md"
+  },
+  {
+    title: "关于研究方向的个人理解",
+    date: "2026-12-21",
+    category: "misc",
+    excerpt: "整理对跨主体智能体协作审计与溯源的理解，以及区块链与整体方案设计的思考。",
+    tags: ["研究随想"],
+    slug: "research-direction-thoughts",
+    file: "关于研究方向的个人理解.md"
+  },
   // 以后每写一篇文章，在下面追加一条即可：
   // {
   //   title: "文章标题",
