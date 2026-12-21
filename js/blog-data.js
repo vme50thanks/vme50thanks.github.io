@@ -156,7 +156,7 @@ const BLOG_POSTS = [
   {
     title: "关于研究方向的个人理解",
     date: "2026-12-21",
-    category: "misc",
+    category: "paper",
     excerpt: "整理对跨主体智能体协作审计与溯源的理解，以及区块链与整体方案设计的思考。",
     tags: ["研究随想"],
     slug: "research-direction-thoughts",
