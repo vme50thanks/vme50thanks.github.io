@@ -390,7 +390,16 @@ section { padding: 80px 0; }
 }
 .blog-category-heading h3 { color: var(--brown); font-size: 1.3rem; }
 .blog-category-heading p { margin-top: 4px; color: var(--brown-lighter); font-size: 0.85rem; }
-.blog-empty { color: var(--brown-lighter); font-size: 0.9rem; }
+.blog-empty {
+  grid-column: 1 / -1;
+  padding: 30px 24px;
+  color: var(--brown-lighter);
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px dashed rgba(184, 160, 136, 0.4);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  text-align: center;
+}
 
 .blog-grid {
   display: grid;

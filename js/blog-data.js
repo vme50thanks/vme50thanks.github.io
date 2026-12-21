@@ -94,7 +94,7 @@ const BLOG_POSTS = [
   // {
   //   title: "文章标题",
   //   date: "YYYY-MM-DD",
-  //   category: "technical", // 可选：intro、technical 或 paper
+  //   category: "technical", // 可选：intro、technical、paper 或 misc
   //   excerpt: "一句话摘要，会显示在首页卡片上。",
   //   tags: ["标签1", "标签2"],
   //   slug: "short-english-name", // 分享链接使用的英文标识
