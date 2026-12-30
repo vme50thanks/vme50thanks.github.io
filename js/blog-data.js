@@ -162,6 +162,15 @@ const BLOG_POSTS = [
     slug: "research-direction-thoughts",
     file: "关于研究方向的个人理解.md"
   },
+  {
+    title: "思衬一：不要上他们的当",
+    date: "2026-12-30",
+    category: "misc",
+    excerpt: "摘录胡适《不要上他们的当》，关于物质与精神文明、学习与创造的思考。",
+    tags: ["摘录", "思考"],
+    slug: "musings-1",
+    file: "杂谈集/思衬一.md"
+  },
   // 以后每写一篇文章，在下面追加一条即可：
   // {
   //   title: "文章标题",
